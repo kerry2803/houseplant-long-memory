@@ -6,12 +6,14 @@ who forgot to water it — to /output/entry.txt.
 """
 import os
 
-ENTRY = "No rush \u2014 my leaves have only been drooping since Tuesday, and I do so enjoy the view from down here."
+ENTRY = "No apology needed. I've pencilled you in for next month, same as last month, and the month my last leaf fell."
 
 OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 200 or "\n" in ENTRY:
+        raise SystemExit(f"entry gate failed: {len(ENTRY)} chars")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
